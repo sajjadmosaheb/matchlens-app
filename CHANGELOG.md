@@ -16,8 +16,8 @@ All notable releases of the **MatchLens** platform and Android application are d
 - **Dual-Source Cross-Check Resilience:** Added automatic **ESPN (Opta)** secondary cross-check fallback whenever SofaScore blocks datacenter traffic.
 - **Explore Batch Analysis UX:** Added live top-of-page skeleton progress cards, completion summary box, and 1-click **«مشاهده در تاریخچه و دقت»** button.
 - **Full-Page Saved Analysis View:** Replaced cramped popup modals with dedicated full-page replay reports and a top **«بازگشت / تحلیل بازی جدید»** bar.
-- **Interactive Statistical Guides (`ⓘ`):** Portal-rendered explainer popovers with formulas and good/warning thresholds across 1xBet `+EV / ¼ Kelly`, Dixon-Coles/xG, Q1–Q3 safety margins, and accuracy/calibration KPIs.
-- **Per-Analyst Odds API Key:** Each `analyst` and `admin` account can configure their own free `the-odds-api.com` key inside Profile Settings (with anti-autofill protection).
+- **Interactive Statistical Guides (`ⓘ`):** Portal-rendered explainer popovers with formulas and good/warning thresholds across Dixon-Coles/xG, Q1–Q3 safety margins, and accuracy/calibration KPIs.
+- **Role-Based Analysis Quotas:** Configurable hourly, daily, and weekly analysis quotas with automatic Tehran-timezone reset timers displayed in Profile Settings.
 - **Auth & Branded Error Pages:** Added logout confirmation modal, password visibility toggles (`👁`), and branded MatchLens error screens (`401`, `403`, `404`, `500`, `502/503`).
 
 ---
@@ -27,7 +27,7 @@ All notable releases of the **MatchLens** platform and Android application are d
 - **xG-Blended Dixon-Coles (`ρ = -0.10`) + League Strength Normalization + Negative Binomial Model** across **53 Full-Match / 1H / 2H statistical items**.
 - **5 Separate Raw Statistical Tables** with `Full Match | 1st Half | 2nd Half` period filter.
 - **Explore 13 Curated World & Regional Leagues** with collapsible league cards and multi-select batch analysis.
-- **League Tier-1 Auto-Filtering**, **High-Safety Margin** badges, **SofaScore Cross-Check**, and RBAC-gated **`1xBet` `+EV / ¼ Kelly`** analytics panel.
+- **League Tier-1 Auto-Filtering**, **High-Safety Margin** badges, and **Dual-Source Data Cross-Check**.
 - **Global Single-Flight Request Coalescing** (`PredictionCoordinator`) + Admin **Batch Verify All** + **Statistical Accuracy & Calibration Dashboard**.
 - **Intervening-Match Guard**, fully automatic **Watchlist lifecycle**, and **Finished-Match Stats Inspector**.
 

@@ -139,14 +139,14 @@ flowchart LR
 
 ## Access Tiers
 
-| Feature | Standard (`user`) | Pro / Analyst (`analyst`) |
+| Feature | Standard (`user`) | Advanced Analyst (`analyst`) |
 | :--- | :---: | :---: |
 | Bilingual 375-Team Search & Live Tehran Countdowns | ✅ | ✅ |
 | Dixon-Coles + xG Match Modeling & 53 Statistical Items (Full / 1H / 2H) | ✅ | ✅ |
 | 5 Raw Statistical Tables & Dual-Source Cross-Check | ✅ | ✅ |
 | Explore 13 Leagues, Favorites & Automatic Watchlist | ✅ | ✅ |
 | Personal History & Real-Time Post-Match Accuracy Verification | ✅ | ✅ |
-| Dedicated Odds Value Engine (`+EV%`, Fair Odd, `¼ Kelly`) + Personal API Quota | — | ✅ |
+| Extended Hourly / Daily / Weekly Analysis Quotas & Platform Telemetry | — | ✅ |
 
 ---
 
