@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#05080F"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded stadium night badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#ring)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="22" fill="url(#glow)"/>
+
+  <!-- Optical lens reticle -->
+  <circle cx="32" cy="32" r="20" stroke="url(#ring)" stroke-width="2.5" stroke-opacity="0.9"/>
+  <circle cx="32" cy="32" r="11.5" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Crosshair ticks -->
+  <path d="M32 7v6M32 51v6M7 32h6M51 32h6" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Football pentagon core -->
+  <polygon points="32,24.5 38.8,29.5 36.2,37.5 27.8,37.5 25.2,29.5" fill="#10B981" fill-opacity="0.25" stroke="#F8FAFC" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="2.4" fill="#10B981"/>
+</svg>
