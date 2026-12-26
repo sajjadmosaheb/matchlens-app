@@ -7,9 +7,9 @@
 **Next-Generation Football Analytics, Statistical Modeling & Real-Time Post-Match Verification Platform**
 
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20%26%20PWA-matchlens.sajjadmosaheb.ir-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://matchlens.sajjadmosaheb.ir)
-[![Download Android APK](https://img.shields.io/badge/Download%20Android%20APK-v2.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://github.com/sajjadmosaheb/matchlens-app/releases/latest)
+[![Download Android APK](https://img.shields.io/badge/Download%20Android%20APK-v2.4.0-3DDC84?style=for-the-badge&logo=android&logoColor=black)](https://github.com/sajjadmosaheb/matchlens-app/releases/latest)
+[![Engine](https://img.shields.io/badge/Engine-v3.0--dc--nb--ctx-8B5CF6?style=for-the-badge)](#1-context-aware-statistical-modeling-engine-v30)
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20PWA%20%7C%20Android%208%2B-38BDF8?style=for-the-badge)](#download--install)
-[![Version](https://img.shields.io/badge/Release-v2.3.0-FBBF24?style=for-the-badge)](./CHANGELOG.md)
 
 <p align="center">
   <a href="#overview">Overview</a> •
@@ -29,7 +29,7 @@
 
 **MatchLens (مچ‌لنز)** is a production-grade football analytics and statistical forecasting platform built to turn raw match telemetry into transparent, verifiable insights.
 
-Rather than relying on black-box guesses, MatchLens models every upcoming fixture using **xG-blended Dixon-Coles goal distributions**, **Negative Binomial count models across 53 full-match and half-by-half indicators**, **dual-source data cross-checking (`FotMob × SofaScore / ESPN Opta`)**, and **automated real-time post-match verification** that scores every single prediction against official full-time statistics.
+Rather than relying on black-box guesses, MatchLens models every upcoming fixture using **context-aware xG-blended Dixon-Coles goal distributions (`v3.0-dc-nb-ctx`)**, **bivariate Negative Binomial / Poisson count models across 70+ full-match and half-by-half indicators** (adjusting for **lineups, key injuries/suspensions, and Empirical Bayes referee strictness**), **Redis-locked automated pre-match analysis & confirmed-lineup refresh jobs**, **dual-source cross-checking (`FotMob × SofaScore / ESPN Opta`)**, and **automated post-match verification** with Brier Score, Signed Bias, and MAE tracking.
 
 > **Note:** This public repository serves as the official **MatchLens showcase, documentation hub, issue tracker, and signed Android APK distribution portal**. The core backend & modeling engine is maintained in a private repository.
 
@@ -42,23 +42,22 @@ Rather than relying on black-box guesses, MatchLens models every upcoming fixtur
 
 ## Key Capabilities
 
-### 1. Advanced Statistical Modeling Engine
+### 1. Context-Aware Statistical Modeling Engine (`v3.0-dc-nb-ctx`)
 - **xG-Blended Dixon-Coles Model (`ρ = -0.10`):** Corrects low-score correlation (`0-0`, `1-0`, `0-1`, `1-1`) while blending **60% Expected Goals (`xG`) + 40% Actual Goals** with **exponential time-decay** (90-day half-life) and **League Strength Normalization** to handle cross-division matchups accurately.
+- **Lineups, Key Absences & Referee Strictness Context Engine:** Zero-extra-request extraction of starting/expected lineups, injured/suspended/doubtful players (weighted `0.4×` for doubtful, safely capped at `±18%` on xG & shots), weather context, and **Empirical Bayes shrinkage** for referee strictness on yellow cards and fouls — displayed transparently in the **Match Context Card**.
+- **70+ Full-Match, 1st-Half & 2nd-Half Indicators:** Powered by **bivariate Negative Binomial / Poisson discrete count models** and **Q1–Q3 interquartile ranges** across Goals, Shots, Shots on Target, Corners, Throw-Ins, Fouls, Offsides, and Yellow/Red Cards — plus **20 new head-to-head Stat Winner & unified whole/half Handicap markets with full `Push` handling** and an automatic **Prediction Coherence Engine**.
 - **5-Bucket Multi-Context Aggregation:** Combines Home-at-Home & Away-at-Away (`55%`), cross-venue form (`25%`), and up to 10 recent Head-to-Head (`H2H`) meetings within the last 2 years (`20%`, with a `1.5×` same-venue boost).
-- **53 Full-Match, 1st-Half & 2nd-Half Indicators:** Powered by **Negative Binomial / Poisson discrete count distributions** and **Q1–Q3 interquartile ranges**, covering Goals, Shots, Shots on Target, Corners, Throw-Ins, Fouls, Offsides, and Yellow/Red Cards — both combined and team-specific per half.
-- **Automatic League Tier-1 Filtering & High-Safety Margin:** Automatically classifies competitions into Tiers 1–3, filters noisy metrics on lower-tier leagues, and badges high-margin statistical edges (`حاشیه امن بالا`).
-- **5 Separate Raw Statistical Tables:** Complete match-by-match raw data inspection with `Full Match | 1st Half | 2nd Half` period filtering.
+- **Dynamic Reliability Gate & Tier-1 Filtering:** Automatically classifies competitions into Tiers 1–3 and downgrades markets that fall below hit-rate thresholds after sufficient verified samples to **watch-only** status.
 
-### 2. Dual-Source Data Verification & Real-Time Post-Match Reconciliation
-- **Cross-Provider Verification (`FotMob × SofaScore / ESPN Opta`):** Cross-checks recent match telemetry across independent data providers and surfaces clear discrepancy warnings on borderline metrics.
-- **Instant Full-Time Verification:** Reads directly from live match pages (bypassing slow team-page CDN caches) so official scores and all 53 indicators verify within minutes of the final whistle — with exact numerical deltas (`Diff`) and overall accuracy percentage (`accuracy_pct`).
-- **Global DB Caching & Cross-User Propagation:** Engineered with Single-Flight request coalescing and persistent PostgreSQL shared caches (`shared_predictions`, `match_results`, `shared_league_fixtures`) so every match is scraped **once globally**; verifying a finished match instantly updates accuracy scores across all users who analyzed it.
+### 2. Automated Jobs, Statistical Accuracy & Dual-Source Verification
+- **Redis-Locked Pre-Match Auto-Analyzer & Confirmed-Lineup Refresh:** Automatically analyzes upcoming fixtures (across followed leagues and favorites) **1 hour before kickoff**, then runs a **lightweight 1-request in-place refresh** when official confirmed lineups drop — displaying the exact before/after diff and locking permanently at kickoff.
+- **Automated Post-Match Verification & Calibration Dashboard:** Background verifier reconciles scores and all 70+ indicators after full-time, tracking **Brier Score**, **Signed Bias**, **MAE**, and accuracy by `model_version` (`v3.0-dc-nb-ctx` vs. earlier releases).
+- **Interactive What-If Accuracy Analytics:** Dedicated **Statistical Accuracy** tab with persistent filters and live league/metric exclusion (`exclude_metrics`) that recalculates per-match accuracy dynamically without mutating raw database history.
+- **Cross-Provider Verification (`FotMob × SofaScore / ESPN Opta`) & Global Caching:** Cross-checks telemetry across independent providers with Single-Flight request coalescing and persistent PostgreSQL shared caches so every match is fetched **once globally**.
 
-### 3. Explore World Leagues, Favorites & Smart Guards
-- **Explore 13 Curated Leagues:** Browse upcoming fixtures sorted soonest-first across Top 5 European Leagues, UEFA Champions/Europa/Conference Leagues, Persian Gulf Pro League, AFC Champions League Elite, Saudi Pro League, Eredivisie, and Liga Portugal — with collapsible league cards, multi-select checkboxes, and **Batch Analysis with live skeleton progress**.
-- **375-Team Bilingual Catalog (`<5ms`):** Instant Persian & English autocomplete with strict Club vs. National team separation.
-- **Intervening-Match & Duplicate Locks:** Prevents stale predictions when a team has an earlier upcoming match, auto-syncs analyzed matches into the **Watchlist** (auto-expiring at kickoff), and includes a **Finished-Match Stats Inspector** for recent results.
-- **Full-Page Analysis Replay & Interactive Statistical Guides (`ⓘ`):** Every saved prediction opens as a dedicated full-page report with clickable `ⓘ` tooltips explaining every statistical metric, formula, and interpretation.
+### 3. FotMob-Style World Leagues Catalog, Search & Smart Guards
+- **Explore 445 Leagues & 375 Bilingual Teams (`<5ms`):** Redesigned around **Matches / History / Leagues / Favorites** tabs with Today/Tomorrow/Future filters, collapsible world-leagues accordion, instant Persian & English club/national team search, and **Batch Analysis with live skeleton progress**.
+- **Full-Page Analysis Replay & Interactive Statistical Guides (`ⓘ`):** Every saved prediction opens as a dedicated full-page report with Match Context diffs, Push-aware diff tables, 5 raw stat tables (`Full / 1H / 2H`), and clickable `ⓘ` tooltips.
 
 ### 4. Mobile-First Web, PWA & Native Android App
 - **Native Android App (Kotlin, API 26–35):** Crisp **vector Splash Screen** with gradient `MATCHLENS` branding, hardware-accelerated WebGL (Three.js 3D), persistent encrypted cookies, pull-to-refresh, offline fallback, and **Firebase-free native end-of-match push notifications** (`WorkManager` every 30 minutes).
@@ -114,19 +113,19 @@ flowchart LR
 
 | Layer | Technologies & Practices |
 | :--- | :--- |
-| **Backend & Modeling** | Python 3.12, FastAPI (Async), SQLAlchemy 2, Alembic, Pydantic v2, Dixon-Coles & Negative Binomial Statistical Engine, Gunicorn + Uvicorn |
-| **Caching & Resilience** | PostgreSQL Global Shared Caches (`shared_predictions`, `match_results`, `shared_league_fixtures`), Redis 7 Distributed Single-Flight Coalescing, Rate-Limited Polite Fetching |
+| **Backend & Modeling** | Python 3.12, FastAPI (Async), SQLAlchemy 2, Alembic, Pydantic v2, `v3.0-dc-nb-ctx` (Dixon-Coles, Bivariate NB/Poisson, Empirical Bayes Referee Shrinkage, Lineup/Absence Context), Gunicorn + Uvicorn |
+| **Background Jobs & Caching** | Redis-Locked Pre-Match Auto-Analyzer, 1-Request Confirmed-Lineup Refresh, Automated Post-Match Verifier, PostgreSQL Global Shared Caches, Single-Flight Coalescing |
 | **Security & Auth** | Argon2id Password Hashing, HS256 JWT + Rotating `HttpOnly` Refresh Tokens, Granular RBAC Permissions, Server-Side Feature Isolation |
 | **Frontend & 3D** | React 18, TypeScript 5 (Strict), Vite 6, Tailwind CSS, Three.js (3D Football Hero), Recharts, Framer Motion, Full RTL Persian UX |
 | **Android Mobile** | Native Kotlin (`minSdk 26`, `targetSdk 35`), Vector Splash Screen, Persistent Cookie Store, `WorkManager` End-of-Match Notifications, Permanent Release Keystore (In-Place Updates) |
-| **DevOps & Quality** | Multi-Stage Docker Compose (Resource-Capped & Network-Isolated), Automated GitHub Actions CI/CD, 39+ Automated Unit & Integration Tests |
+| **DevOps & Quality** | Multi-Stage Docker Compose (Resource-Capped & Network-Isolated), Automated GitHub Actions CI/CD, 57 Automated Backend Unit & Integration Tests |
 
 ---
 
 ## Download & Install
 
 ### Option 1: Native Android App (Recommended for Android)
-1. Go to [**Releases → Latest**](https://github.com/sajjadmosaheb/matchlens-app/releases/latest) and download **`MatchLens-v2.3.0.apk`**.
+1. Go to [**Releases → Latest**](https://github.com/sajjadmosaheb/matchlens-app/releases/latest) and download **`MatchLens-v2.4.0.apk`**.
 2. Open the APK on your Android device (Android 8.0 / API 26 or newer) and allow installation from your browser/file manager if prompted.
 3. Optional: verify file integrity against the accompanying `.sha256` checksum file.
 4. Future releases support **seamless In-Place Updates** (your login session and settings remain intact).
@@ -142,11 +141,10 @@ flowchart LR
 | Feature | Standard (`user`) | Advanced Analyst (`analyst`) |
 | :--- | :---: | :---: |
 | Bilingual 375-Team Search & Live Tehran Countdowns | ✅ | ✅ |
-| Dixon-Coles + xG Match Modeling & 53 Statistical Items (Full / 1H / 2H) | ✅ | ✅ |
-| 5 Raw Statistical Tables & Dual-Source Cross-Check | ✅ | ✅ |
-| Explore 13 Leagues, Favorites & Automatic Watchlist | ✅ | ✅ |
-| Personal History & Real-Time Post-Match Accuracy Verification | ✅ | ✅ |
-| Extended Hourly / Daily / Weekly Analysis Quotas & Platform Telemetry | — | ✅ |
+| `v3.0` Context-Aware Dixon-Coles + xG & 70+ Indicators (incl. Handicaps / Push / Stat Winners) | ✅ | ✅ |
+| Match Context Card (Lineups, Injuries/Suspensions, Referee Strictness) | ✅ | ✅ |
+| 445-League Catalog, Favorites & Automatic Post-Match Verification | ✅ | ✅ |
+| Statistical Accuracy Tab, What-If Exclusions & Extended Quotas | — | ✅ |
 
 ---
 
